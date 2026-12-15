@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I Bought a Receipt Printer! - Taylor Tam</title>
+  <meta name="description" content="A new hardware project: I bought a receipt printer. More updates coming soon!" />
+  <link rel="canonical" href="https://me.taylortam.com/projpages/receipt-printer.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=20260917c" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20260917c" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20260917c" />
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+    crossorigin="anonymous"
+  />
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="../style.css?v=20261120" />
+  <style>
+    .receipt-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: 760px;
+      margin: 1.75rem auto 2.5rem;
+    }
+    .receipt-gallery figure { margin: 0; min-width: 0; }
+    .receipt-gallery a {
+      display: block;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #f0eeea;
+      box-shadow: 0 3px 14px rgba(35, 30, 25, .08);
+    }
+    .receipt-gallery a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .receipt-gallery img {
+      display: block;
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+    }
+    .receipt-gallery figcaption {
+      padding-top: .65rem;
+      color: var(--project-soft, #666);
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 560px) {
+      .receipt-gallery { grid-template-columns: 1fr; max-width: 380px; gap: 1.5rem; }
+      .receipt-gallery img { height: auto; max-height: 420px; }
+    }
+  </style>
+</head>
+<body class="minimal-project">
+  <!-- Hero Section -->
+  <section class="hero project-hero">
+    <div class="container">
+      <div class="d-flex align-items-center mb-4">
+        <a href="../index.html#all-projects" class="back-link">
+          <i class="fas fa-arrow-left me-2"></i>Back to Projects
+        </a>
+      </div>
+      <h1>I Bought a Receipt Printer!</h1>
+      <div class="project-tags">
+        <span class="badge bg-primary">Hardware</span>
+        <span class="badge bg-primary">In Progress</span>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Main Project Content -->
+  <main class="container project-content">
+    <div class="project-overview">
+      <p class="lead">
+        I bought... a receipt printer!
+      </p>
+    </div>
+    
+    <section aria-labelledby="first-update-heading">
+      <p class="project-kicker"><time datetime="2026-12-13">December 13, 2026</time></p>
+      <h2 id="first-update-heading">My receipt printer</h2>
+      <p>
+        Back from my brief stint in Europe, I needed something to keep me entertained for the
+        three weeks prior to the start of my heinous quarter. So, I did the only natural thing.
+        I bought a receipt printer! This reminded me of the many joys of American consumerism, like
+        Amazon prime (my printer came day of!) and the wondrous facility that is Microcenter. My 
+        Bluebottle coffee might be $8, but hey, at least I have that.
+        </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/amazonprime.jpeg" target="_blank" rel="noopener" aria-label="View Amazon delivery photo full size (opens in a new tab)">
+            <img src="../imgs/amazonprime.jpeg" alt="Amazon packages with a thumbs-up in front" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Same-day delivery. Thanks, Prime.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/myprinter.jpeg" target="_blank" rel="noopener" aria-label="View receipt printer photo full size (opens in a new tab)">
+            <img src="../imgs/myprinter.jpeg" alt="Black receipt printer set up on my desk" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The newest addition to my desk.</figcaption>
+        </figure>
+      </div>
+        <p>
+        Now the motive of this printer is pretty fun! For Christmas, I want to give it to my boyfriend, 
+        and be able to send him printed notes from my laptop. So a couple things: I needed to get this 
+        printer working, connect it to a Pi that runs a service checking a website I set up, allowing me to upload notes
+        remotely. 
+      </p>
+      <p> 
+        First off I thought things weren't printing, but it turns out that was actually just the paper flipped the wrong way!
+        You can test the side by using your fingernail to scrape the paper-and the side that comes out
+        black is the one that should be facing the print head. I bought a thermal printer, which works by
+        using a heated printhead on heat-sensitive paper. The printhead contains tiny, electrically heated pins
+        which heat in specific patterns to form text. So, if the paper is not up on the heat-sensitive side, no
+        'printing' really happens.
+        </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/whitepaper.jpeg" target="_blank" rel="noopener" aria-label="View blank paper photo full size (opens in a new tab)">
+            <img src="../imgs/whitepaper.jpeg" alt="Blank thermal receipt paper from the first printing attempt" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>paper orientation matters!</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/postscript.jpeg" target="_blank" rel="noopener" aria-label="View PostScript photo full size (opens in a new tab)">
+            <img src="../imgs/postscript.jpeg" alt="Receipt paper with PostScript printed as plain text" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>PostScript printed</figcaption>
+        </figure>
+      </div>
+        <p>
+        Because I'm going to use Pi, I purposefully bought a printer that accepts ESC/POS commands. 
+        When I was first setting this up, however, I did forget this minor detail. I was quickly reminded
+        when my first test print used half the roll printing out PostScript as text. Oops. Lucikly, my friend
+        Claude was brilliant and fantastic, and quickly spun up a GUI that let me input notes, translated it into 
+        raw ESC commands and printed it. So, I had my first successful print!
+      </p>
+      <p>
+        Many hours later.... 
+      </p>
+      <p>
+        I wouldn't say I'm a connosieur of the rasp pi, but I think I'm pretty good. Two hours into trying to connect
+        with my Rasp pi over wifi had me deeply doubting this evaluation. I could not, for the life of me, figure out what was wrong. 
+        I'd used this Pi on wifi before, it wasn't showing up on angry ip; it wasn't even showing up over a direct USB connection. 
+        I broke down and tried with a monitor, where it fully booted. Then, I connected it directly to an ethernet port in my room 
+        (after trying 10 ethernet ports that did not, in fact, work), and burned my finger on the pi. Yes, it was at 76C not under load!
+        Huh. I went to sleep. 
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/montior.jpeg" target="_blank" rel="noopener" aria-label="View monitor setup photo full size (opens in a new tab)">
+            <img src="../imgs/montior.jpeg" alt="Raspberry Pi Zero wired to a small monitor and orange keyboard" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>yes I actually do have an HDMI to mini HDMI</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/badwifi.jpeg" target="_blank" rel="noopener" aria-label="View wifi error log photo full size (opens in a new tab)">
+            <img src="../imgs/badwifi.jpeg" alt="Terminal showing brcmfmac wifi driver errors on the Pi" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>brcmfmac failing over and over...and over</figcaption>
+        </figure>
+      </div>
+      <p>
+        The next day, I realized there was an issue. The wifi driver would boot, and kept failing, which explained a lot (even after reflashing the SSD).
+        Luckily I had another pi 0W on hand, so I swapped out SSD cards, and... well, it worked first try. So, we're gonna chalk this other one up to 
+        a faulty wifi chip :]. From here though, it was smoother sailing! Codex spun up a nice script, and I was able to print my first receipt directly from the pi. 
+      </p>
+      <p>
+        Erm. As I typed "it was smoother sailing," I hit my codex limit. At this point, fed up from wrestling with this pi for the past 5 hours, I made a decision. 
+        I bought claude pro. And from there, it was ACTUALLY smooth sailing - merry christmas to me!
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/badpi.jpeg" target="_blank" rel="noopener" aria-label="View busted Pi photo full size (opens in a new tab)">
+            <img src="../imgs/badpi.jpeg" alt="Raspberry Pi Zero on a sticky note reading "Busted board! Don't attempt. Hours wasted: 8"" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>rip</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/outofcodex.jpeg" target="_blank" rel="noopener" aria-label="View Codex usage limit photo full size (opens in a new tab)">
+            <img src="../imgs/outofcodex.jpeg" alt="Screen showing the Codex usage limit message" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>SAMA I have words for you</figcaption>
+        </figure>
+      </div>
+      <p>
+        The design isn't too complicated. Because I wanted to be able to print something on my receipt printer from my phone, anywhere, this involved several steps. First off, 
+        I couldn't just have my phone communicating with the pi itself - there needed to be something intermediate. So I set up a website from git pages that initially only accepts 
+        text (with a password...). This stores queries in supabase, which is a hosted postgres db. The notes live in printie.print_jobs, and everything goes through several functions. 
+        Anyone, with the password, can call submit_job (also checks the password against the salted hash). Only the secret key, on the pi, can call claim_job. It takes the oldest 
+        queued job and marks it as sending. Finish_job marks the note printing job as sent, failed, or uncertain, and notes expire every 24 hours. 
+      </p>
+      <p>
+        On the pi, worker.py runs at boot under systemd as its own printie user. Every five seconds, it checks supabase for any queries using the secret key in the env. If there's a note, 
+        then it writes ESC/POS bytes to /dev/usb/lp0 and then reports back with the finish_job method.
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/dad1.png" target="_blank" rel="noopener" aria-label="View text message screenshot full size (opens in a new tab)">
+            <img src="../imgs/dad1.png" alt="Text message reading "Wanna print something"" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>need to keep my dad entertained</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/dad2.png" target="_blank" rel="noopener" aria-label="View printed receipt from Dad photo full size (opens in a new tab)">
+            <img src="../imgs/dad2.png" alt="Receipt printer with notes from my dad printed on it" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>It works! (The bill is $5,000,000.)</figcaption>
+        </figure>
+      </div>
+    </section>
+    
+    <div class="project-navigation mt-5">
+      <a href="../index.html#all-projects" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Projects
+      </a>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-buttons mb-4">
+          <a href="https://github.com/TaylorT52" class="btn btn-outline-light me-3" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github me-2"></i>GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/taylortam52/" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin me-2"></i>LinkedIn
+          </a>
+        </div>
+        <p class="copyright mb-0">&copy; 2026 Taylor Tam <span class="bullet">•</span> Built with <i class="fas fa-heart text-danger mx-1"></i></p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

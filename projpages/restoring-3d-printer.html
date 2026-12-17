@@ -62,8 +62,10 @@
     }
     .receipt-gallery.single { grid-template-columns: 1fr; max-width: 520px; }
     .receipt-gallery.single img { height: 380px; }
-    .project-content .tight-section { padding-top: 0; }
-    .project-content section:has(+ .tight-section) { padding-bottom: 0; }
+    /* Sections flow like paragraphs: no extra gap beyond a paragraph's margin. */
+    .project-content section { padding: 0; }
+    .minimal-project .project-content section > h2,
+    .minimal-project .project-content section > .project-kicker { margin-top: 0; }
     .receipt-gallery video {
       display: block;
       width: 100%;
@@ -215,7 +217,7 @@
       </p>
     </section>
 
-    <section class="tight-section" aria-labelledby="next-steps-heading">
+    <section aria-labelledby="next-steps-heading">
       <h2 id="next-steps-heading">Notes &amp; next steps</h2>
       <p>
         I fear this point is where I went abroad to Madrid. With two suitcases already weighed down with clothes
@@ -224,7 +226,7 @@
       </p>
     </section>
 
-    <section class="tight-section" aria-labelledby="return-heading">
+    <section aria-labelledby="return-heading">
       <h2 id="return-heading">The great return</h2>
       <p>
         Madrid was wonderful! But I missed many things, like SF AI billboards and of course, my dear Ender3. Upon returning, this was top of mind.

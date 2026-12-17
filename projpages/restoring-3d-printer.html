@@ -30,10 +30,52 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
   />
-  <link rel="stylesheet" href="../style.css?v=20261109b" />
-  <link rel="stylesheet" href="../printer-explorer.css?v=20261117c" />
+  <link rel="stylesheet" href="../style.css?v=20261120" />
+  <style>
+    .receipt-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: 760px;
+      margin: 1.75rem auto 2.5rem;
+    }
+    .receipt-gallery figure { margin: 0; min-width: 0; }
+    .receipt-gallery a {
+      display: block;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #f0eeea;
+      box-shadow: 0 3px 14px rgba(35, 30, 25, .08);
+    }
+    .receipt-gallery a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .receipt-gallery img {
+      display: block;
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+    }
+    .receipt-gallery figcaption {
+      padding-top: .65rem;
+      color: var(--project-soft, #666);
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+    .receipt-gallery.single { grid-template-columns: 1fr; max-width: 520px; }
+    .receipt-gallery.single img { height: 380px; }
+    .receipt-gallery video {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      background: #f0eeea;
+      box-shadow: 0 3px 14px rgba(35, 30, 25, .08);
+    }
+    @media (max-width: 560px) {
+      .receipt-gallery { grid-template-columns: 1fr; max-width: 380px; gap: 1.5rem; }
+      .receipt-gallery img { height: auto; max-height: 420px; }
+    }
+  </style>
 </head>
-<body class="minimal-project summer-page printer-page">
+<body class="minimal-project">
   <section class="hero project-hero">
     <div class="container">
       <div class="d-flex align-items-center mb-4">
@@ -50,179 +92,216 @@
     </div>
   </section>
   <main class="container project-content">
-    <section id="ender3" class="summer-project-section">
-      <p class="project-kicker">Explore</p>
-      <h2>My Ender3</h2>
-      <div class="printer-explorer">
-        <div class="printer-visual">
-          <div id="printer-3d" hidden></div>
-          <p id="printer-3d-status" role="status">The interactive 3D model is loading. You can explore the photo below.</p>
-          <div class="printer-view-controls" aria-label="3D view controls">
-            <button data-view="left" disabled aria-label="Rotate left">↶</button>
-            <button data-view="right" disabled aria-label="Rotate right">↷</button>
-            <button data-view="in" disabled aria-label="Zoom in">+</button>
-            <button data-view="out" disabled aria-label="Zoom out">−</button>
-            <button data-view="reset" disabled>Reset view</button>
-          </div>
-        <div class="printer-map">
-          <img src="../imgs/ender3.jpeg" alt="My Ender 3, with numbered points on the extruder, drive motor, print bed, and hotend" />
-          <button style="left:29%;top:39%" data-part="0" aria-label="1: Extruder repair" aria-pressed="true">1</button>
-          <button style="left:29%;top:44%" data-part="1" aria-label="2: Stepper motor and gear" aria-pressed="false">2</button>
-          <button style="left:48%;top:63%" data-part="2" aria-label="3: Calibration and first prints" aria-pressed="false">3</button>
-          <button style="left:69%;top:56%" data-part="3" aria-label="4: Hotend repair" aria-pressed="false">4</button>
-        </div>
-        </div>
-        <div class="printer-inspector">
-          <nav class="printer-part-list" aria-label="Printer parts">
-            <button data-part="0" aria-pressed="true">01 Extruder</button>
-            <button data-part="1" aria-pressed="false">02 Motor &amp; gear</button>
-            <button data-part="2" aria-pressed="false">03 Benchy!</button>
-            <button data-part="3" aria-pressed="false">04 Hotend</button>
-          </nav>
-          <div aria-live="polite" aria-atomic="true" id="printer-detail"></div>
-          <noscript><p>Read the full repair log below for all part details and photos.</p></noscript>
-        </div>
+    <div class="project-overview">
+      <p class="lead">
+        Restoring a second-hand Ender 3 I bought for $50 off Facebook Marketplace.
+      </p>
+    </div>
+      <div class="receipt-gallery single">
+        <figure>
+          <a href="../imgs/ender3.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: My Ender 3 on my desk (opens in a new tab)">
+            <img src="../imgs/ender3.jpeg" alt="My Ender 3 on my desk" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>My Ender 3.</figcaption>
+        </figure>
       </div>
-      <h2 class="printer-log-title">The repair log</h2>
-      <section class="printer-update">
-        <p class="project-kicker">June 22</p>
-        <h3>Getting the printer running</h3>
-        <div class="printer-update-copy">
-          <p>
+
+    <section aria-labelledby="update-1-heading">
+      <p class="project-kicker"><time datetime="2026-06-22">June 22, 2026</time></p>
+      <h2 id="update-1-heading">Getting the printer running</h2>
+      <p>
         The first signs of trouble showed up...early, but what can you expect from a $50 printer of FB marketplace? I was all excited to print, found the correct cable to plug my printer in, and after the moment of truth... nothing happened.
       </p>
-          <p>
+      <p>
         The first step was to get the printer running. Unfortunately, with a seven-year-old second-hand printer, something was bound to go wrong, and a bearing for loading the PLA into the extruder broke off. So I ordered a replacement piece so I could start printing.
       </p>
-          <p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/update-2026-07-22-b.png" target="_blank" rel="noopener" aria-label="View photo full size: The Ender 3 during its first troubleshooting session (opens in a new tab)">
+            <img src="../imgs/update-2026-07-22-b.png" alt="The Ender 3 during its first troubleshooting session" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>First troubleshooting session after powering it on.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/ender3-broken-piece.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Broken extruder part from the Ender 3 (opens in a new tab)">
+            <img src="../imgs/ender3-broken-piece.jpeg" alt="Broken extruder part from the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The broken extruder part.</figcaption>
+        </figure>
+      </div>
+      <p>
         Next steps are getting a first successful print, adding automatic bed leveling, and setting up a Raspberry Pi server so I don&apos;t have to load files manually with an SD card.
       </p>
-        </div>
-        <details class="printer-photos">
-          <summary>View 2 photos from this update</summary>
-          <div class="printer-photo-grid">
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/update-2026-07-22-b.png"
-            alt="Weekly update photo for the Ender 3 project"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>First troubleshooting session after powering the printer on.</figcaption>
-        </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/ender3-broken-piece.jpeg"
-            alt="Broken printer part on the Ender 3"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>The broken extruder part that stopped the first setup attempt.</figcaption>
-        </figure>
-          </div>
-        </details>
-      </section>
+    </section>
 
-      <section class="printer-update">
-        <p class="project-kicker">July 6</p>
-        <h3>Replacing the extruder &amp; first prints</h3>
-        <div class="printer-update-copy">
-          <p>Made a tiny mistake on the extruder piece. Turns out that, for an Ender3, there are two variants on the
+    <section aria-labelledby="update-2-heading">
+      <p class="project-kicker"><time datetime="2026-07-06">July 6, 2026</time></p>
+      <h2 id="update-2-heading">Replacing the extruder &amp; first prints</h2>
+      <p>
+        Made a tiny mistake on the extruder piece. Turns out that, for an Ender3, there are two variants on the
         extruder stepper motor. One variant has a small screw that allows you to remove the gear, and another has a press-on
         gold gear you can&apos;t remove. I had the latter (unfortunately). So I reordered another extruder replacement matching the
-        stepper motor and gear I had, and replaced it! As a software person, this was definitely a learning moment... </p>
-          <p>
-       This also came with a new stepper and the first gear component I mentioned--
+        stepper motor and gear I had, and replaced it! As a software person, this was definitely a learning moment...
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/IMG_7427.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Correct replacement kit parts for the Ender 3 extruder (opens in a new tab)">
+            <img src="../imgs/IMG_7427.jpeg" alt="Correct replacement kit parts for the Ender 3 extruder" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The correct kit, after ordering the wrong variant first.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/IMG_7434.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Ender 3 stepper motor with the press-on gear (opens in a new tab)">
+            <img src="../imgs/IMG_7434.jpeg" alt="Ender 3 stepper motor with the press-on gear" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The press-fit gear that caused the mismatch.</figcaption>
+        </figure>
+      </div>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/IMG_7420.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Replacement extruder installed on the Ender 3 (opens in a new tab)">
+            <img src="../imgs/IMG_7420.jpeg" alt="Replacement extruder installed on the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Installed replacement extruder.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/IMG_7442.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Early failed print attempts from the Ender 3 (opens in a new tab)">
+            <img src="../imgs/IMG_7442.jpeg" alt="Early failed print attempts from the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Early failures while dialing in settings.</figcaption>
+        </figure>
+      </div>
+      <p>
+        This also came with a new stepper and the first gear component I mentioned--
         but the wasn't sticking, so I put some adhesive foam under the gear to make them mesh and I had a *working* extruder. I spent the red of the night
         tuning some print settings to produce two prints the next day: a calibration cube and, of course, benchy. I'm going to have to figure out a better fix for 
         this at some point, but for now, the adhesive works.
-
       </p>
-        </div>
-        <details class="printer-photos">
-          <summary>View 6 photos from this update</summary>
-          <div class="printer-photo-grid">
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_7420.jpeg"
-            alt="Replacement extruder kit installed on the Ender 3"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>Installed replacement extruder assembly.</figcaption>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/IMG_1949.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Calibration cube printed on the Ender 3 (opens in a new tab)">
+            <img src="../imgs/IMG_1949.jpeg" alt="Calibration cube printed on the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>First calibration cube.</figcaption>
         </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_7427.jpeg"
-            alt="Correct replacement kit parts for the Ender 3 extruder"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>The correct kit after ordering the wrong variant first.</figcaption>
-        </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_7434.jpeg"
-            alt="Ender 3 stepper motor with the press-on gear"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>The press-fit gear that caused the mismatch.</figcaption>
-        </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_7442.jpeg"
-            alt="Early failed print attempts from the Ender 3"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>Early failures while dialing in the settings.</figcaption>
-        </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_1949.jpeg"
-            alt="Calibration cube printed on the Ender 3"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
-          <figcaption>First calibration cube after the extruder fix.</figcaption>
-        </figure>
-            <figure class="summer-project-photo-card">
-          <img
-            src="../imgs/IMG_7446.jpeg"
-            alt="Benchy test print on the Ender 3"
-            class="project-image summer-project-image-sm" loading="lazy"
-          />
+        <figure>
+          <a href="../imgs/IMG_7446.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Benchy test print on the Ender 3 (opens in a new tab)">
+            <img src="../imgs/IMG_7446.jpeg" alt="Benchy test print on the Ender 3" loading="lazy" decoding="async" />
+          </a>
           <figcaption>Benchy x</figcaption>
         </figure>
-          </div>
-        </details>
-      </section>
-      <section class="printer-update">
-        <p class="project-kicker">July 15</p>
-        <h3>In hot water with my hot end</h3>
-        <div class="printer-update-copy">
-          <p>Everything was going well! My next steps were to add a BLTouch sensor for automatic bed-leveling and begin working on my clipper installation. 
+      </div>
+    </section>
+
+    <section aria-labelledby="update-3-heading">
+      <p class="project-kicker"><time datetime="2026-07-15">July 15, 2026</time></p>
+      <h2 id="update-3-heading">In hot water with my hot end</h2>
+      <p>
+        Everything was going well! My next steps were to add a BLTouch sensor for automatic bed-leveling and begin working on my clipper installation. 
             But, I started noticing some weird issues printing - primarily, some spaghettied prints and then certain parts of the print being super thin. 
-            It didn't look right, and I realized the nozzle was really clogged. 
-            
-            </p><p>I was lucky in that the previous owner had gifted a ton of nozzles, but as I got my 
+            It didn't look right, and I realized the nozzle was really clogged.
+      </p>
+      <p>
+        I was lucky in that the previous owner had gifted a ton of nozzles, but as I got my 
             socket wrench and started to try and dislodge the nozzle (burning myself a couple times, since you need to heat up the hotend, so the metal expands and you can get the nozzle out. 
             Great design imo for locking the nozzle in, but terrible if your hotend is going to get clogged a lot...and it does...). Unfortunately, it was almost impossible to get out, since
             molten plastic had been leaking out and effectively locked the nozzle into place. By the time I was able to get it out, I realized that the entire socket was
             COMPLETELY stripped. ie., there would be no new nozzle going there.
-          </p>
-          <p>
-            My boyfriend had a another hotend, and I took out the old one and started to replace it with the new one.
-          </p>
-
-        </div>
-        
-      </section>
-      <div class="summer-live-updates" data-summer-updates="ender3"></div>
+      </p>
+      <p>
+        My boyfriend had a another hotend, and I took out the old one and started to replace it with the new one.
+      </p>
     </section>
 
-    <section class="summer-project-section" aria-labelledby="printer-notes-heading">
-      <h2 id="printer-notes-heading">Notes &amp; next steps</h2>
-
-      <p>I fear this point is where I went abroad to Madrid. With two suitcases already weighed down with clothes
+    <section aria-labelledby="next-steps-heading">
+      <h2 id="next-steps-heading">Notes &amp; next steps</h2>
+      <p>
+        I fear this point is where I went abroad to Madrid. With two suitcases already weighed down with clothes
         and a very non-Californian coat, the Ender3 did not fit (as much as I wanted it to). So, the adventure will resume in winter -
         where I already have a BLTouch sensor waiting, a new hotend replacement, many pis, and many ideas.
       </p>
     </section>
+
+    <section aria-labelledby="return-heading">
+      <h2 id="return-heading">The great return</h2>
+      <p>
+        Madrid was wonderful! But I missed many things, like SF AI billboards and of course, my dear Ender3. Upon returning, this was top of mind.
+        The first component to replace was my hotend. This involved unwiring the other hotend from the main board - primarily the side fan, 
+        always-on fan, thermistor, and extruder. Upon removing those, I then could take the old hotend component out and push the new wires through.
+        I plugged these in and labeled them, with my dad's FANTASTIC label-maker. Honestly, joyous. From there, I was able to remount the hotend 
+        and separately test each component, which was fun - turning on each fan invidiually, heating the hotend, testing if the temperature was correctly
+        reflected if I warmed it up or not. 
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/old_hotend.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Holding the old hotend wiring harness (opens in a new tab)">
+            <img src="../imgs/old_hotend.jpeg" alt="Holding the old hotend wiring harness" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Out with the old hotend.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/main_board.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Ender 3 mainboard with labeled wires (opens in a new tab)">
+            <img src="../imgs/main_board.jpeg" alt="Ender 3 mainboard with labeled wires" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The mainboard, with labels.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/cut_wires_relace.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Holding a cut wire with a 24V label (opens in a new tab)">
+            <img src="../imgs/cut_wires_relace.jpeg" alt="Holding a cut wire with a 24V label" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Rewiring, one labeled wire at a time.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/testing_fans.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: New hotend and fans laid out on the desk for testing (opens in a new tab)">
+            <img src="../imgs/testing_fans.jpeg" alt="New hotend and fans laid out on the desk for testing" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Testing each fan on its own.</figcaption>
+        </figure>
+      </div>
+      <p>
+        With the mainboard already out, and the hotend disassembled, I thought it'd be a good time to add on the BLtouch. Anyone who has owned an ender, 
+        or who has listened to anyone who has owned an Ender, would know that the WORST part is leveling the bed. This involves
+        setting down a sheet of paper over the bed, moving the nozzle along it to see if it catches, and making sure it's level by adjusting
+        four very finnicky knobs on the bottom of the printer. Even then, it's almost never level. But, the magic of the Bltouch is that
+        it automates the bed-leveling process, in a very satisfying way. 
+      </p>
+      <p>
+        I say leveling pretty liberally. The BLtouch is a solenoid-driven pushpin and a hall-effect sensor. It probes a grid of points on the bed, 
+        in my case, 25, and then builds a digital height mesh so the firmware adjusts the Z-axis movement during printing. So it does no
+        'actual' leveling, it just helps compensate. I wired that in as well, and had Claude reflash the firmware (which it ovbiously did correctly first try). 
+        From there, I had 'automatic' leveling. 
+      </p>
+      <div class="receipt-gallery single">
+        <figure>
+          <video src="../imgs/autobedleveling.mp4" poster="../imgs/autobedleveling-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="BLTouch probing a grid of points on the print bed"></video>
+          <figcaption>The BLTouch probing all 25 points (5x speed).</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        With my new BLtouch and shiny hotend, I was excited to get printing! As you may anticipate, this is where I ran into more issues.
+        I was trying to load in my pink filament, but it didn't seem to be going in. I was forcing it manually, but it seemed the gears of the
+        extruder were barely moving, and grinding up lots of plastic dust for me to breathe in. I took apart the extruder again, and it looks like
+        the set screw had loosened! So I retightened it, reassembled, and the extruder worked again. 
+      </p>
+      <p>
+        Alas, I had my first Benchie. After this, I was able to provide some return on investment to my dad, and print something that he wanted as well.
+      </p>
+      <div class="receipt-gallery single">
+        <figure>
+          <a href="../imgs/new_benchie.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Pink Benchy printed on the Ender 3 (opens in a new tab)">
+            <img src="../imgs/new_benchie.jpeg" alt="Pink Benchy printed on the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Benchy, now in pink.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="project-navigation mt-5">
+      <a href="../index.html#all-projects" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Projects
+      </a>
+    </div>
   </main>
 
   <footer>
@@ -242,9 +321,5 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../summer-updates.js?v=20260725b" defer></script>
-  <script src="../printer-explorer.js?v=20261117c" defer></script>
-  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/"}}</script>
-  <script type="module" src="../printer-3d.js?v=20261117c"></script>
 </body>
 </html>

@@ -73,6 +73,7 @@
       background: #f0eeea;
       box-shadow: 0 3px 14px rgba(35, 30, 25, .08);
     }
+    .receipt-gallery:not(.single) video { height: 320px; object-fit: contain; }
     @media (max-width: 560px) {
       .receipt-gallery { grid-template-columns: 1fr; max-width: 380px; gap: 1.5rem; }
       .receipt-gallery img { height: auto; max-height: 420px; }
@@ -291,15 +292,119 @@
       <p>
         Alas, I had my first Benchie. After this, I was able to provide some return on investment to my dad, and print something that he wanted as well.
       </p>
-      <div class="receipt-gallery single">
+      <div class="receipt-gallery">
         <figure>
           <a href="../imgs/new_benchie.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Pink Benchy printed on the Ender 3 (opens in a new tab)">
             <img src="../imgs/new_benchie.jpeg" alt="Pink Benchy printed on the Ender 3" loading="lazy" decoding="async" />
           </a>
-          <figcaption>Benchy, now in pink.</figcaption>
+          <figcaption>Benchy!</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/print-for-dad.png" target="_blank" rel="noopener" aria-label="View photo full size: Pink printed part for my dad (opens in a new tab)">
+            <img src="../imgs/print-for-dad.png" alt="Holding a pink 3D-printed part I printed for my dad" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>A print for my dad.</figcaption>
         </figure>
       </div>
     </section>
+    <section aria-labelledby="klipper-heading">
+      <h2 id="klipper-heading">Klipper and a camera</h2>
+      <p>
+        As you've seen above, there is nothing better in this life than a 5x video of a 3d printer at work. To greatly improve my 
+        life quality, I thought - wow, what if I could just watch ALL my prints... and better yet, in live time? Simulatenously, 
+        I wanted to use Klipper. This is really cool software that helps you print faster! The concept this works off is 
+        a two part hardware archiecture into the host computer (or how I think of it, the brain), ad the microcontroller. 
+        An SBC, like a Pi, runs a python service called klippy. Because it has orders of magnitude greater memory and CPU power, 
+        rads the G-code, calculates acceleration curves, aplies INput Shapping and Pressure Advance math, and then converts everything into
+        a tightly compressed schedule of timed hardware events. Meanwhile, the micorcontroller, or the printer's mainboard, runs lightweight
+        klipper firmware. It doesn't do path math or store bed-leveling data, instead recieving compressed instructions over USB
+        and then firing stepper motor pulses and heaters! 
+      </p>
+      <p>
+        The software stack is super neat as well! Klipy rains a plain-text printer.cfg file, talks to the printer's MCU, and exectues the print. 
+        Another component is moonraker, a lightweight web API that acts like a translator between Klipper, and say, my browser. And then, Mainsail 
+        is a browser based dashboard that lets us upload files, edit configs, trigger macros, and watch webcam feeds!
+      </p>
+      <p>
+        The setup for this was surprisingly not hard at all. I went for a nice run, and meanwhile, I printed a premade camera mount 
+        that used M3 screws and screwed onto the front of the printer. This could hold a pi camera for the live camera stream! Once
+        this was printed, I was able to screw it all together and mount it super easily.
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/printing-mount.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Ender 3 printing the pink camera mount (opens in a new tab)">
+            <img src="../imgs/printing-mount.jpeg" alt="Ender 3 printing the pink camera mount" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Printing the camera mount.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/mount-pieces.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Printed pink camera mount pieces on the print bed (opens in a new tab)">
+            <img src="../imgs/mount-pieces.jpeg" alt="Printed pink camera mount pieces on the print bed" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Fresh off the bed.</figcaption>
+        </figure>
+      </div>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/mount-screwedtogether.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Holding the assembled pink camera mount arm (opens in a new tab)">
+            <img src="../imgs/mount-screwedtogether.jpeg" alt="Holding the assembled pink camera mount arm" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Screwed together with M3s.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/mounted-camera.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Pink camera mount attached to the front of the Ender 3 (opens in a new tab)">
+            <img src="../imgs/mounted-camera.jpeg" alt="Pink camera mount attached to the front of the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Mounted on the printer.</figcaption>
+        </figure>
+      </div>
+      <p>
+        I also got my pi 4b and booted it with mainsail (OS specific for 3d printing). I let claude ssh in, clone my repo with Klipper, 
+        and then plugged the camera in. I mounted the camera, plugged the pi into my computer for power and into the microusb 
+        port on the printer. After flashing the SD card with new firmware, I let the printer boot, and everything was working!
+        With a little bit of recalibrating, it was good to go. great, 
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/components.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Raspberry Pi 4B and Pi camera with ribbon cable (opens in a new tab)">
+            <img src="../imgs/components.jpeg" alt="Raspberry Pi 4B and Pi camera with ribbon cable" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The Pi 4B and camera.</figcaption>
+        </figure>
+        <figure>
+          <a href="../imgs/camera-and-pi.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Holding the Pi camera connected to the Pi by its ribbon cable (opens in a new tab)">
+            <img src="../imgs/camera-and-pi.jpeg" alt="Holding the Pi camera connected to the Pi by its ribbon cable" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Checking the camera.</figcaption>
+        </figure>
+      </div>
+      <div class="receipt-gallery single">
+        <figure>
+          <a href="../imgs/assembly.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Pi camera in the mount, wired to the Pi beside the Ender 3 (opens in a new tab)">
+            <img src="../imgs/assembly.jpeg" alt="Pi camera in the mount, wired to the Pi beside the Ender 3" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Everything hooked up.</figcaption>
+        </figure>
+      </div>
+      <p>
+        What I'll note is that, even while calibrating, this was. so. much. easier. I could slice something on Cura, have claude check it, 
+        upload it to Klipper, look at the gcode on the dashboard, and run it. I could pause it easily, watch everything easily, 
+        adjust the nozzle height, and everything from my computer! 
+      </p>
+      <div class="receipt-gallery">
+        <figure>
+          <a href="../imgs/mainsail-dashboard.jpeg" target="_blank" rel="noopener" aria-label="View photo full size: Mainsail dashboard on a monitor with temperatures, controls and the webcam feed (opens in a new tab)">
+            <img src="../imgs/mainsail-dashboard.jpeg" alt="Mainsail dashboard on a monitor with temperatures, controls and the webcam feed" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>The Mainsail dashboard.</figcaption>
+        </figure>
+        <figure>
+          <video src="../imgs/klipper-webcam.mp4" poster="../imgs/klipper-webcam-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Live webcam feed of the hotend in the Mainsail dashboard"></video>
+          <figcaption>Watching the print live (2x speed).</figcaption>
+        </figure>
+      </div>
+      </section>
+
 
     <div class="project-navigation mt-5">
       <a href="../index.html#all-projects" class="btn btn-outline-primary">

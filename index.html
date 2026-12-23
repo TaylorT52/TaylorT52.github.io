@@ -204,8 +204,9 @@
       <section class="work-browser" id="research-list" data-work-browser>
         <span id="all-projects" class="work-anchor" aria-hidden="true"></span>
         <span id="archive" class="work-anchor" aria-hidden="true"></span>
+        <span id="side-quests" class="work-anchor" aria-hidden="true"></span>
         <div class="work-browser-shell">
-          <div class="work-tabs" role="tablist" aria-label="Browse research, projects, and archive">
+          <div class="work-tabs" role="tablist" aria-label="Browse research, projects, side quests, and archive">
             <button
               type="button"
               class="work-tab is-active"
@@ -227,6 +228,17 @@
               data-tab="projects"
             >
               Projects
+            </button>
+            <button
+              type="button"
+              class="work-tab"
+              id="work-tab-side-quests"
+              role="tab"
+              aria-controls="work-panel-side-quests"
+              aria-selected="false"
+              data-tab="side-quests"
+            >
+              Side Quests
             </button>
             <button
               type="button"
@@ -325,7 +337,7 @@
                 <h2>Projects</h2>
                 <p class="list-intro">Apps, robotics, hardware, and course builds beyond the featured work.</p>
               </div>
-              <p class="archive-count" aria-live="polite">8 projects</p>
+              <p class="archive-count" aria-live="polite">5 projects</p>
             </div>
             <div class="project-filter-bar" role="toolbar" aria-label="Project filters">
               <button type="button" class="project-filter is-active" data-filter="all" aria-pressed="true">All</button>
@@ -335,36 +347,6 @@
               <button type="button" class="project-filter" data-filter="robotics" aria-pressed="false">Robotics</button>
             </div>
             <div class="work-card-grid" data-project-archive>
-              <article class="work-card project-card" data-groups="hardware">
-                <a href="projpages/receipt-printer.html" class="work-card-link">
-                  <div class="project-link-top">
-                    <span class="project-type">Hardware · In Progress</span>
-                  </div>
-                  <h3 class="work-card-title">I Bought a Receipt Printer! -&gt;</h3>
-                  <p class="work-card-summary">A new printer project. More updates coming soon!</p>
-                  <span class="project-tech">Receipt printer</span>
-                </a>
-              </article>
-              <article class="work-card project-card" data-groups="hardware">
-                <a href="projpages/restoring-3d-printer.html" class="work-card-link">
-                  <div class="project-link-top">
-                    <span class="project-type">3D Printing · In Progress</span>
-                  </div>
-                  <h3 class="work-card-title">Restoring a 3D Printer -></h3>
-                  <p class="work-card-summary">Bringing a second-hand Ender 3 back to life through extruder repairs, calibration, and test prints.</p>
-                  <span class="project-tech">Ender 3, Hardware repair, FDM printing, Calibration</span>
-                </a>
-              </article>
-               <article class="work-card project-card" data-groups="software">
-                <a href="projpages/project14.html" class="work-card-link">
-                  <div class="project-link-top">
-                    <span class="project-type">Pinwise</span>
-                  </div>
-                  <h3 class="work-card-title">Pinwise -></h3>
-                  <p class="work-card-summary">An app for city recommendations</p>
-                  <span class="project-tech">Swift, Firebase, iOS development</span>
-                </a>
-              </article>
               <article class="work-card project-card" data-groups="software">
                 <a href="projpages/project11.html" class="work-card-link">
                   <div class="project-link-top">
@@ -413,6 +395,54 @@
                   <h3 class="work-card-title">Custom-Fitted Insole iOS App -></h3>
                   <p class="work-card-summary">Used iPhone LiDAR and 3D reconstruction to generate custom-fit insole geometry from scans.</p>
                   <span class="project-tech">Swift, ARKit LiDAR, Open3D, Trimesh, OpenCV</span>
+                </a>
+              </article>
+            </div>
+          </section>
+          <section
+            class="work-panel"
+            id="work-panel-side-quests"
+            role="tabpanel"
+            aria-labelledby="work-tab-side-quests"
+            data-tab-panel="side-quests"
+            hidden
+          >
+            <div class="work-panel-head">
+              <div>
+                <h2>Side Quests</h2>
+                <p class="list-intro">Things I'm building for fun, outside of class and research.</p>
+              </div>
+              <p class="panel-count">3 projects</p>
+            </div>
+            <div class="work-card-grid">
+              <article class="work-card project-card" data-groups="hardware">
+                <a href="projpages/receipt-printer.html" class="work-card-link">
+                  <div class="project-link-top">
+                    <span class="project-type">Hardware · In Progress</span>
+                  </div>
+                  <h3 class="work-card-title">I Bought a Receipt Printer! -&gt;</h3>
+                  <p class="work-card-summary">A new printer project. More updates coming soon!</p>
+                  <span class="project-tech">Receipt printer</span>
+                </a>
+              </article>
+              <article class="work-card project-card" data-groups="hardware">
+                <a href="projpages/restoring-3d-printer.html" class="work-card-link">
+                  <div class="project-link-top">
+                    <span class="project-type">3D Printing · In Progress</span>
+                  </div>
+                  <h3 class="work-card-title">Restoring a 3D Printer -></h3>
+                  <p class="work-card-summary">Bringing a second-hand Ender 3 back to life through extruder repairs, calibration, and test prints.</p>
+                  <span class="project-tech">Ender 3, Hardware repair, FDM printing, Calibration</span>
+                </a>
+              </article>
+              <article class="work-card project-card" data-groups="software">
+                <a href="projpages/project14.html" class="work-card-link">
+                  <div class="project-link-top">
+                    <span class="project-type">Pinwise</span>
+                  </div>
+                  <h3 class="work-card-title">Pinwise -></h3>
+                  <p class="work-card-summary">An app for city recommendations</p>
+                  <span class="project-tech">Swift, Firebase, iOS development</span>
                 </a>
               </article>
             </div>
@@ -534,7 +564,7 @@
         });
 
         if (updateHash && window.history && typeof window.history.replaceState === "function") {
-          const hash = { projects: "#all-projects", archive: "#archive", research: "#research-list" }[name];
+          const hash = { projects: "#all-projects", "side-quests": "#side-quests", archive: "#archive", research: "#research-list" }[name];
           window.history.replaceState(null, "", hash);
         }
       };
@@ -570,7 +600,7 @@
       });
 
       const syncTabToHash = () => {
-        activateTab({ "#all-projects": "projects", "#archive": "archive" }[window.location.hash] || "research");
+        activateTab({ "#all-projects": "projects", "#side-quests": "side-quests", "#archive": "archive" }[window.location.hash] || "research");
       };
 
       window.addEventListener("hashchange", syncTabToHash);

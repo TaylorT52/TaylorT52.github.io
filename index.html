@@ -204,9 +204,9 @@
       <section class="work-browser" id="research-list" data-work-browser>
         <span id="all-projects" class="work-anchor" aria-hidden="true"></span>
         <span id="archive" class="work-anchor" aria-hidden="true"></span>
-        <span id="side-quests" class="work-anchor" aria-hidden="true"></span>
+        <span id="for-fun" class="work-anchor" aria-hidden="true"></span>
         <div class="work-browser-shell">
-          <div class="work-tabs" role="tablist" aria-label="Browse research, projects, side quests, and archive">
+          <div class="work-tabs" role="tablist" aria-label="Browse research, projects, for fun, and archive">
             <button
               type="button"
               class="work-tab is-active"
@@ -232,13 +232,13 @@
             <button
               type="button"
               class="work-tab"
-              id="work-tab-side-quests"
+              id="work-tab-for-fun"
               role="tab"
-              aria-controls="work-panel-side-quests"
+              aria-controls="work-panel-for-fun"
               aria-selected="false"
-              data-tab="side-quests"
+              data-tab="for-fun"
             >
-              Side Quests
+              For Fun
             </button>
             <button
               type="button"
@@ -401,15 +401,15 @@
           </section>
           <section
             class="work-panel"
-            id="work-panel-side-quests"
+            id="work-panel-for-fun"
             role="tabpanel"
-            aria-labelledby="work-tab-side-quests"
-            data-tab-panel="side-quests"
+            aria-labelledby="work-tab-for-fun"
+            data-tab-panel="for-fun"
             hidden
           >
             <div class="work-panel-head">
               <div>
-                <h2>Side Quests</h2>
+                <h2>For Fun</h2>
                 <p class="list-intro">Things I'm building for fun, outside of class and research.</p>
               </div>
               <p class="panel-count">3 projects</p>
@@ -564,7 +564,7 @@
         });
 
         if (updateHash && window.history && typeof window.history.replaceState === "function") {
-          const hash = { projects: "#all-projects", "side-quests": "#side-quests", archive: "#archive", research: "#research-list" }[name];
+          const hash = { projects: "#all-projects", "for-fun": "#for-fun", archive: "#archive", research: "#research-list" }[name];
           window.history.replaceState(null, "", hash);
         }
       };
@@ -600,7 +600,7 @@
       });
 
       const syncTabToHash = () => {
-        activateTab({ "#all-projects": "projects", "#side-quests": "side-quests", "#archive": "archive" }[window.location.hash] || "research");
+        activateTab({ "#all-projects": "projects", "#for-fun": "for-fun", "#archive": "archive" }[window.location.hash] || "research");
       };
 
       window.addEventListener("hashchange", syncTabToHash);
